@@ -76,3 +76,28 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   Skill funguje i bez nich. API klíče nastavovat jen pro zdroje, které chceš používat.
 - Poznámka: instalace jako plugin přidá Stop hook `capture_brief_hook.py`, který ukládá briefy
   do `~/Documents/Last30Days`. Vypnutí: `LAST30DAYS_AUTO_CAPTURE=off`.
+
+### Remotion (remotion-dev) – 14 uživatelských skillů pro tvorbu videí v Reactu
+
+- Zdroj: https://github.com/remotion-dev/remotion (složka `packages/skills/skills`)
+- Nainstalovaná verze: tag **v4.0.549** (commit `1c7ec4e`)
+- Skilly: remotion-best-practices, captions, create, docs, elements, interactivity, license, maps, markup,
+  multimedia, render, saas, studio, upgrade.
+- Pozor: složka `.agents/skills` v tomtéž repu (69 skillů) je pro vývojáře samotného Remotionu, neinstalovat.
+- Kontrola SkillSpectorem: 69 nálezů (3 HIGH, 66 MEDIUM), verdikt **APPROVE**. HIGH nálezy jsou jen
+  zástupné `YOUR_MAPBOX_ACCESS_TOKEN` v ukázkách; MEDIUM jsou nepřipnuté `npx remotion` a příklady
+  s `YOUR_API_KEY`. Žádné hooky, `curl | sh`, telemetrie ani stahování kódu. Jediný skript
+  (`prep-cesium-path.mjs`) jen čte a zapisuje lokální JSON.
+- Instalace (pro všechny projekty). Repo je obří, proto jen sparse checkout:
+
+  ```bash
+  git clone --filter=blob:none --no-checkout https://github.com/remotion-dev/remotion.git src
+  cd src && git sparse-checkout init --cone && git sparse-checkout set packages/skills
+  git fetch origin refs/tags/v4.0.549 && git checkout --detach refs/tags/v4.0.549
+  skillspector scan packages/skills/skills --no-llm
+  cp -R packages/skills/skills/remotion-* ~/.claude/skills/
+  ```
+
+  Kopírovat bez lomítka za názvem složky (`remotion-*`), jinak se obsah rozsype do `~/.claude/skills`.
+  Skill `remotion-best-practices` obsahuje symlinky na ostatní skilly, proto je nutné nainstalovat všech 14.
+- Aktualizace: znovu stejný postup s novějším tagem.
