@@ -163,14 +163,14 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   cp -R src/skills/watch ~/.claude/skills/watch
   ```
 
-### superpowers (obra) – metodika vývoje softwaru, 14 skillů
+### superpowers (obra) – metodika vývoje softwaru, 15 skillů
 
 - Zdroj: https://github.com/obra/superpowers (složka `skills`)
 - Nainstalovaná verze: tag **v7.0.2** (commit `22f0b46`), jen skilly, bez pluginu (bez SessionStart hooku)
 - Skilly: brainstorming, diagnosing-superpowers, dispatching-parallel-agents, executing-plans,
   finishing-a-development-branch, receiving-code-review, requesting-code-review, subagent-driven-development,
   systematic-debugging, test-driven-development, using-git-worktrees, using-superpowers,
-  verification-before-completion, writing-plans, writing-skills (v tagu jich je 15, viz výše; instalují se všechny ze složky `skills`).
+  verification-before-completion, writing-plans, writing-skills.
 - Kontrola SkillSpectorem: 100/100, po prohlídce zdrojů verdikt **CAUTION**. Nálezy jsou falešné poplachy
   (poznámky o `git clean -fdx`, ladění Keychain, testovací scénáře). Žádné `curl | sh`, telemetrie ani skryté instrukce.
 - Pozor:
