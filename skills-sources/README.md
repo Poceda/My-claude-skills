@@ -162,3 +162,27 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   skillspector scan src/skills --no-llm
   cp -R src/skills/watch ~/.claude/skills/watch
   ```
+
+### superpowers (obra) – metodika vývoje softwaru, 14 skillů
+
+- Zdroj: https://github.com/obra/superpowers (složka `skills`)
+- Nainstalovaná verze: tag **v7.0.2** (commit `22f0b46`), jen skilly, bez pluginu (bez SessionStart hooku)
+- Skilly: brainstorming, diagnosing-superpowers, dispatching-parallel-agents, executing-plans,
+  finishing-a-development-branch, receiving-code-review, requesting-code-review, subagent-driven-development,
+  systematic-debugging, test-driven-development, using-git-worktrees, using-superpowers,
+  verification-before-completion, writing-plans, writing-skills (v tagu jich je 15, viz výše; instalují se všechny ze složky `skills`).
+- Kontrola SkillSpectorem: 100/100, po prohlídce zdrojů verdikt **CAUTION**. Nálezy jsou falešné poplachy
+  (poznámky o `git clean -fdx`, ladění Keychain, testovací scénáře). Žádné `curl | sh`, telemetrie ani skryté instrukce.
+- Pozor:
+  - `using-superpowers` má popis "použít na začátku jakékoli konverzace" a vynutí kontrolu skillů před každou odpovědí.
+    Mění chování Claudea ve všech projektech. Nechceš-li to, smaž `~/.claude/skills/using-superpowers`.
+  - `brainstorming` spouští lokální Node server na `127.0.0.1` (na pozadí). `--host 0.0.0.0` jen vědomě.
+  - `diagnosing-superpowers` čte přepisy session a issue na GitHub vytvoří až po schválení.
+- Instalace (pro všechny projekty):
+
+  ```bash
+  git clone https://github.com/obra/superpowers.git src
+  git -C src fetch origin refs/tags/v7.0.2 && git -C src checkout --detach refs/tags/v7.0.2
+  skillspector scan src/skills --no-llm
+  cp -R src/skills/* ~/.claude/skills/
+  ```
