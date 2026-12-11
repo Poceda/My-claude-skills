@@ -126,3 +126,18 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   skillspector scan skills --no-llm
   cp -R skills/* ~/.claude/skills/
   ```
+
+### humanizer (blader) – odstraňuje z textu znaky psaní od AI
+
+- Zdroj: https://github.com/blader/humanizer
+- Nainstalovaná verze: tag **v4.0.0** (commit `b48c832`), jen `SKILL.md` a `LICENSE` (licence MIT)
+- Kontrola SkillSpectorem: 37/100, verdikt **APPROVE**. Nálezy AR2 ("without warning") jsou jen
+  formulace o stylu psaní, ne potlačení varování. Skill nemá žádné skripty, síť ani hooky.
+- Instalace (pro všechny projekty):
+
+  ```bash
+  git clone https://github.com/blader/humanizer.git src
+  git -C src fetch origin refs/tags/v4.0.0 && git -C src checkout --detach refs/tags/v4.0.0
+  skillspector scan src --no-llm
+  mkdir -p ~/.claude/skills/humanizer && cp src/SKILL.md src/LICENSE ~/.claude/skills/humanizer/
+  ```
