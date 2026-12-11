@@ -141,3 +141,24 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   skillspector scan src --no-llm
   mkdir -p ~/.claude/skills/humanizer && cp src/SKILL.md src/LICENSE ~/.claude/skills/humanizer/
   ```
+
+### claude-video (bradautomates) – skill `watch`, Claude "se podívá" na video
+
+- Zdroj: https://github.com/bradautomates/claude-video (složka `skills/watch`)
+- Nainstalovaná verze: tag **v0.3.2** (commit `03ceb42`), jen skill, bez pluginu (bez SessionStart hooku)
+- K čemu: `/watch` stáhne video (yt-dlp), vytáhne snímky (ffmpeg) a přepis a předá je Claudovi.
+- Kontrola SkillSpectorem: 100/100, po prohlídce zdrojů verdikt **CAUTION**. Nálezy jsou čtení klíčů
+  z `.env`, volání `subprocess` a zmínky o `sudo` (skript sudo sám nepoužívá).
+- Pozor:
+  - Při prvním spuštění se skill ptá na engine. `gemini`, `groq` a `openai` nahrávají video nebo zvuk
+    k tomuto poskytovateli (jen s jeho API klíčem). `local` nic neposílá.
+  - Chybějící ffmpeg a yt-dlp doinstaluje přes Homebrew. Lokální přepis (WhisperX) stahuje modely, jen s tvým souhlasem.
+  - Klíče čte z prostředí, `~/.config/watch/.env` nebo `.env` v aktuální složce. Nastavovat jen ty, které chceš.
+- Instalace (pro všechny projekty):
+
+  ```bash
+  git clone https://github.com/bradautomates/claude-video.git src
+  git -C src fetch origin refs/tags/v0.3.2 && git -C src checkout --detach refs/tags/v0.3.2
+  skillspector scan src/skills --no-llm
+  cp -R src/skills/watch ~/.claude/skills/watch
+  ```
