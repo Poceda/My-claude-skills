@@ -101,3 +101,28 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   Kopírovat bez lomítka za názvem složky (`remotion-*`), jinak se obsah rozsype do `~/.claude/skills`.
   Skill `remotion-best-practices` obsahuje symlinky na ostatní skilly, proto je nutné nainstalovat všech 14.
 - Aktualizace: znovu stejný postup s novějším tagem.
+
+### HyperFrames (HeyGen) – videa z HTML, 9 skillů
+
+- Zdroj: https://github.com/heygen-com/hyperframes (složka `skills`)
+- Nainstalovaná verze: tag **v0.10.36** (commit `e10d4a3`)
+- Skilly: figma, hyperframes, hyperframes-cli, hyperframes-registry, media-use, remotion-to-hyperframes,
+  reverse-any-video, slideshow, style-sampling.
+- Kontrola SkillSpectorem: skóre 100/100 (714 nálezů), po prohlídce zdrojů verdikt **CAUTION**.
+  Většina HIGH nálezů jsou testy a volitelná práce s HeyGen API klíčem (jen cloudové funkce), bez hooků
+  a bez `curl | sh`.
+- Pozor:
+  - `media-use` posílá počítadla použití na PostHog. Po přihlášení do HeyGen se spojí s účtem.
+    Vypnutí: `HYPERFRAMES_NO_TELEMETRY=1` nebo `DO_NOT_TRACK=1` (nebo `npx hyperframes telemetry disable`).
+  - `hyperframes-cli` radí po renderu poslat zpětnou vazbu, pokud není telemetrie vypnutá.
+  - Skilly spouštějí `npx hyperframes`, tedy při běhu stahují nejnovější CLI z npm (sken ho nepokrývá).
+  - API klíče nastavovat jen pro cloudové funkce, které chceš používat.
+- Instalace (pro všechny projekty):
+
+  ```bash
+  git clone --filter=blob:none --no-checkout https://github.com/heygen-com/hyperframes.git src
+  cd src && git sparse-checkout init --cone && git sparse-checkout set skills
+  git fetch origin refs/tags/v0.10.36 && git checkout --detach refs/tags/v0.10.36
+  skillspector scan skills --no-llm
+  cp -R skills/* ~/.claude/skills/
+  ```
