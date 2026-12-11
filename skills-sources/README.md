@@ -186,3 +186,24 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   skillspector scan src/skills --no-llm
   cp -R src/skills/* ~/.claude/skills/
   ```
+
+### impeccable (pbakaus) – návrh a kontrola frontendu, 1 skill s 24 příkazy
+
+- Zdroj: https://github.com/pbakaus/impeccable (hotový skill ve složce `.claude/skills/impeccable`; složka `skill/` je jen šablona)
+- Nainstalovaná verze: tag **skill-v4.13.8** (commit `246123e`), jen skill, bez pluginu. Licence Apache-2.0.
+- Příkazy: `/impeccable polish`, `audit`, `critique`, `bolder`, `animate`, `layout`, `typeset` a další.
+- Kontrola SkillSpectorem: 100/100 (45 nálezů), po prohlídce zdrojů verdikt **CAUTION**. HIGH nálezy jsou falešné poplachy.
+- Pozor:
+  - Při prvním použití launcher stáhne nativní binárku (engine 0.1.42) z GitHub releases
+    (`pbakaus/impeccable`, tag `engine-v0.1.42`) a ověří SHA-256 podle `engine-checksums.txt`. Binárku sken nepokrývá.
+  - Hook (kontrola designu po úpravě UI souborů) se zapíná jen příkazem `/impeccable hooks on`. Ve výchozím stavu není.
+  - Příkaz `live` vkládá skript do stránky v prohlížeči a komunikuje s lokálním serverem.
+- Instalace (pro všechny projekty). Repo je velké, proto jen mělký sparse fetch tagu:
+
+  ```bash
+  mkdir src && cd src && git init -q && git remote add origin https://github.com/pbakaus/impeccable.git
+  git sparse-checkout init --cone && git sparse-checkout set .claude
+  git fetch --depth 1 --filter=blob:none origin refs/tags/skill-v4.13.8 && git checkout --detach FETCH_HEAD
+  skillspector scan .claude/skills/impeccable --no-llm
+  cp -R .claude/skills/impeccable ~/.claude/skills/impeccable
+  ```
