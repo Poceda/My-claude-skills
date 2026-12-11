@@ -54,3 +54,25 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   (vypnutí: `--no-llm`). Kontrola závislostí posílá názvy balíčků na OSV.dev.
   Potřebuje Python 3.12 nebo 3.13, `uv` ho stáhne samo.
 - Aktualizace: `uv tool upgrade skillspector`
+
+### last30days (mvanhorn) – výzkum témat za posledních 30 dní
+
+- Zdroj: https://github.com/mvanhorn/last30days-skill
+- Nainstalovaná verze: tag **v4.10.0** (commit `392dc4f`), jen skill bez pluginu (bez Stop hooku)
+- K čemu: hledá téma napříč Redditem, X, YouTube, TikTokem, Hacker News, Polymarketem a dalšími zdroji.
+- Kontrola SkillSpectorem: skóre 100/100, ale po prohlídce zdrojů verdikt **CAUTION**. Většina nálezů jsou
+  falešné poplachy nebo obranné kontroly. Skutečné riziko je čtení cookies z prohlížeče a klíčů z Keychain,
+  což skill dělá jen po výslovném souhlasu.
+- Instalace (jen skill, pro všechny projekty). Nejdřív naskenovat přesný tag, pak zkopírovat:
+
+  ```bash
+  git clone https://github.com/mvanhorn/last30days-skill.git src
+  git -C src fetch origin refs/tags/v4.10.0 && git -C src checkout --detach refs/tags/v4.10.0
+  skillspector scan src/skills/last30days --no-llm
+  cp -R src/skills/last30days ~/.claude/skills/last30days
+  ```
+
+- Zásady: souhlas s čtením cookies (`FROM_BROWSER`, `BROWSER_CONSENT`) nedávat, pokud ho nepotřebuješ.
+  Skill funguje i bez nich. API klíče nastavovat jen pro zdroje, které chceš používat.
+- Poznámka: instalace jako plugin přidá Stop hook `capture_brief_hook.py`, který ukládá briefy
+  do `~/Documents/Last30Days`. Vypnutí: `LAST30DAYS_AUTO_CAPTURE=off`.
