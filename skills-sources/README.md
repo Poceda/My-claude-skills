@@ -6,6 +6,9 @@ a on si podle tohoto souboru vše nainstaluje sám.
 
 ## Pokyny pro Claude
 
+- **Každý nový skill nejdřív zkontroluj skillem `skill-inspector` (SkillSpector) a teprve potom
+  ho nainstaluj.** Skenuj přesně tu verzi (tag nebo commit), která se bude instalovat. Výsledek
+  skenu uživateli shrň a při vysokém riziku nic neinstaluj bez jeho souhlasu.
 - Postupuj podle sekce každého skillu níže. Před instalací si přečti jeho README a SKILL.md
   a upozorni na hooky, telemetrii, čtení cookies nebo spouštění stažených skriptů.
 - Instaluj globálně (pro všechny projekty), ne do jednoho projektu.
