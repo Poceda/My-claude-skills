@@ -224,3 +224,30 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   mkdir -p ~/.claude/skills/prompt-master
   cp -R src/SKILL.md src/references src/LICENSE ~/.claude/skills/prompt-master/
   ```
+
+### marketingskills (coreyhaines31) – marketingové skilly, 16 vybraných
+
+- Zdroj: https://github.com/coreyhaines31/marketingskills (složka `skills`, repo má 60+ skillů)
+- Nainstalovaná verze: tag **v2.14.59** (commit `0e8a518`), licence MIT
+- Vybrané skilly: competitor-profiling, customer-research, reverse-engineer-marketing, product-marketing,
+  marketing-psychology, offers, pricing, copywriting, cro, referrals, onboarding, free-tools,
+  marketing-ideas, seo-audit, analytics, ab-testing.
+- Kontrola SkillSpectorem: 100/100 (25 nálezů, 3 HIGH), po prohlídce zdrojů verdikt **APPROVE**.
+  HIGH nálezy jsou falešné poplachy (věty o "display rules" a "must answer all" v dokumentaci).
+  Žádné hooky, `curl | sh` ani telemetrie.
+- Pozor: `reverse-engineer-marketing/scripts/teardown.mjs` (Node, bez závislostí) se při rozboru konkurence
+  dotazuje veřejných zdrojů (web cíle, crt.sh, Wayback, SEC, GitHub, npm) a blokuje neveřejné adresy.
+  Volitelný `SCRAPECREATORS_API_KEY` a `SEC_USER_AGENT` nastavovat jen, když je potřebuješ.
+  `seo-audit` doporučuje `npx -y lighthouse` (nepřipnutý balíček).
+- Instalace (pro všechny projekty). Místo `npx skills add` kopírováním z ověřeného tagu:
+
+  ```bash
+  mkdir src && cd src && git init -q && git remote add origin https://github.com/coreyhaines31/marketingskills.git
+  git sparse-checkout init --cone && git sparse-checkout set skills
+  git fetch --depth 1 --filter=blob:none origin refs/tags/v2.14.59 && git checkout --detach FETCH_HEAD
+  mkdir ../pkg && for n in competitor-profiling customer-research reverse-engineer-marketing product-marketing \
+    marketing-psychology offers pricing copywriting cro referrals onboarding free-tools marketing-ideas \
+    seo-audit analytics ab-testing; do cp -R skills/$n ../pkg/; done
+  skillspector scan ../pkg --no-llm
+  cp -R ../pkg/* ~/.claude/skills/
+  ```
