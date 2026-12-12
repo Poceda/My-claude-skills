@@ -251,3 +251,25 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   skillspector scan ../pkg --no-llm
   cp -R ../pkg/* ~/.claude/skills/
   ```
+
+### Playwright CLI (Microsoft) – ovládání prohlížeče z příkazové řádky + skill (bez MCP)
+
+- Zdroj: https://github.com/microsoft/playwright-cli, npm balíček `@playwright/cli`
+- Nainstalovaná verze: tag **v0.1.26** (commit `9d4d8e9`), licence Apache-2.0
+- Dvě části: příkaz `playwright-cli` (globální npm balíček) a skill `playwright-cli` (složka `skills/playwright-cli`).
+- Kontrola SkillSpectorem: 57/100, verdikt **APPROVE**. Jediný HIGH nález je rada "smaž soubory se stavem po použití".
+  Npm tarball je shodný se zdrojáky z tagu (`playwright-cli.js` i `skills`), balíček nemá žádné install skripty.
+- Pozor:
+  - Frontmatter skillu předschvaluje `Bash(playwright-cli:*)`, `Bash(npx playwright:*)` a `Bash(npx --no-install playwright:*)`.
+  - Balíček závisí na `playwright` ve verzi 1.66.0-alpha (předběžná verze).
+  - Prohlížeče se nestahují při instalaci. Stáhnou se až příkazem `playwright-cli install-browser`.
+  - Soubory se stavem přihlášení (`*.auth-state.json`) nikdy necommitovat.
+- Instalace (pro všechny projekty). Předpoklad: Node 20+ (viz tabulka nástrojů výše):
+
+  ```bash
+  npm install -g @playwright/cli@0.1.26
+  git clone --depth 1 --branch v0.1.26 https://github.com/microsoft/playwright-cli.git src
+  skillspector scan src/skills --no-llm
+  cp -R src/skills/playwright-cli ~/.claude/skills/playwright-cli
+  playwright-cli --version
+  ```
