@@ -207,3 +207,20 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   skillspector scan .claude/skills/impeccable --no-llm
   cp -R .claude/skills/impeccable ~/.claude/skills/impeccable
   ```
+
+### prompt-master (nidhinjs) – tvorba promptů pro různé AI nástroje
+
+- Zdroj: https://github.com/nidhinjs/prompt-master
+- Nainstalovaná verze: commit **b9f82f6** (repo nemá tagy ani vydání), verze skillu 1.8.2, licence MIT
+- Instaluje se jen `SKILL.md`, `references/` a `LICENSE`.
+- Kontrola SkillSpectorem: 11/100, verdikt **APPROVE**. Jen textové instrukce, žádné skripty, síť ani hooky.
+- Spouští se jen na výslovnou žádost o napsání nebo úpravu promptu.
+- Instalace (pro všechny projekty):
+
+  ```bash
+  git clone https://github.com/nidhinjs/prompt-master.git src
+  git -C src checkout --detach b9f82f6173b93bc6a2663c131262aa49150ca045
+  skillspector scan src --no-llm
+  mkdir -p ~/.claude/skills/prompt-master
+  cp -R src/SKILL.md src/references src/LICENSE ~/.claude/skills/prompt-master/
+  ```
