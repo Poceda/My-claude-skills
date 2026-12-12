@@ -264,6 +264,10 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   - Balíček závisí na `playwright` ve verzi 1.66.0-alpha (předběžná verze).
   - Prohlížeče se nestahují při instalaci. Stáhnou se až příkazem `playwright-cli install-browser`.
   - Soubory se stavem přihlášení (`*.auth-state.json`) nikdy necommitovat.
+  - Výchozí prohlížeč CLI je Google Chrome (`channel chrome`). Bez Chrome selže `open` s hláškou o chybějícím Chrome.
+    Řešení: stáhnout Chromium (`playwright-cli install-browser chromium`, asi 590 MB do `~/Library/Caches/ms-playwright`)
+    a nastavit globální výchozí hodnotu (soubor níže). Jednorázově jde `--browser=chromium`.
+  - Stránky v sandboxu Claude Code se nemusí načíst, pokud jejich název sandbox nepřeloží (`ERR_NAME_NOT_RESOLVED`).
 - Instalace (pro všechny projekty). Předpoklad: Node 20+ (viz tabulka nástrojů výše):
 
   ```bash
@@ -272,4 +276,10 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   skillspector scan src/skills --no-llm
   cp -R src/skills/playwright-cli ~/.claude/skills/playwright-cli
   playwright-cli --version
+  playwright-cli install-browser chromium
+  mkdir -p ~/.playwright
+  printf '{\n  "browser": {\n    "browserName": "chromium"\n  }\n}\n' > ~/.playwright/cli.config.json
   ```
+
+  Soubor `~/.playwright/cli.config.json` platí jako globální výchozí nastavení pro všechny projekty. Projektový
+  `.playwright/cli.config.json`, proměnné prostředí a přepínače příkazové řádky ho přebíjejí.
