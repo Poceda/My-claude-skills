@@ -305,3 +305,30 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   skillspector scan src/.claude/skills --no-llm
   cp -R src/.claude/skills/* ~/.claude/skills/
   ```
+
+### awesome-design-md (VoltAgent) – knihovna 134 souborů DESIGN.md značek
+
+- Zdroj: https://github.com/VoltAgent/awesome-design-md (složka `design-md`, licence MIT)
+- Stažená verze: commit **f263c87** (repo nemá tagy ani vydání). Jsou to čistě textové podklady, žádné skripty.
+- Kontrola SkillSpectorem: nejde o skill, jen o markdown. Sken dal 45 nálezů (5 HIGH), všechno falešné poplachy:
+  popisy webů v YAML hlavičce a ukázkové texty typu `curl ... | sh` jako součást návrhu komponent.
+  Příkazy se nespouštějí.
+- Umístění: `~/.claude/design-md/` (všechny projekty). Obsahuje `INDEX.md` (jeden řádek na značku, ~160 řádků),
+  `<slug>/DESIGN.md` a `LICENSE`. Velikost 4,2 MB.
+- Načítání jen relevantních souborů: malý skill `design-md-library` (jeho text je ve složce
+  `skills-sources/design-md-library/SKILL.md` v tomto repu) řekne Claudovi, aby četl jen `INDEX.md` a z něj vybral
+  1 až 3 značky podle zadání. Celá knihovna se nikdy nenačítá.
+- Instalace:
+
+  ```bash
+  git clone https://github.com/VoltAgent/awesome-design-md.git src
+  git -C src checkout --detach f263c872e7ca1d41581cfee762df0017ce9018cc
+  mkdir -p ~/.claude/design-md
+  for d in src/design-md/*/; do s=$(basename "$d"); mkdir -p ~/.claude/design-md/$s; cp "$d/DESIGN.md" ~/.claude/design-md/$s/; done
+  cp src/LICENSE ~/.claude/design-md/LICENSE
+  mkdir -p ~/.claude/skills/design-md-library
+  cp skills-sources/design-md-library/SKILL.md ~/.claude/skills/design-md-library/SKILL.md
+  ```
+
+  `INDEX.md` vzniká z řádků `- [**Název**](https://getdesign.md/<slug>/design-md) - popis` v README zdrojového repa
+  (seskupeno podle nadpisů). Pokud se ztratí, požádej Clauda, aby ho z README znovu sestavil.
