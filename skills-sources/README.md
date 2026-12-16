@@ -332,3 +332,27 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
 
   `INDEX.md` vzniká z řádků `- [**Název**](https://getdesign.md/<slug>/design-md) - popis` v README zdrojového repa
   (seskupeno podle nadpisů). Pokud se ztratí, požádej Clauda, aby ho z README znovu sestavil.
+
+### Taste Skill (Leonxlnx) – návrh webů bez generického vzhledu, skill `design-taste-frontend`
+
+- Zdroj: https://github.com/Leonxlnx/taste-skill (složka `skills/taste-skill`, licence MIT)
+- Nainstalovaná verze: tag **v2.5.1** (commit `f6b7657`), jen skill, bez pluginu (bez Stop hooku). 39 MB.
+- Instaluje se do `~/.claude/skills/design-taste-frontend` (tak se skill jmenuje ve své hlavičce).
+- Kontrola SkillSpectorem: 87/100 (23 nálezů, 21 HIGH), po prohlídce zdrojů verdikt **CAUTION**. HIGH nálezy jsou falešné
+  poplachy (HTML komentáře v šabloně `starter.html` a README považované za skryté instrukce). Žádné `curl | sh`,
+  telemetrie ani čtení přihlašovacích údajů.
+- Pozor:
+  - Skripty (`shoot`, `effects`, `icons`, `moments`) spouští lokální headless Chrome ke kontrole stránky. Bez Google Chrome
+    nastavit `CHROME_PATH` na Chromium z Playwrightu.
+  - `photos.mjs` stahuje fotky z Wikimedia Commons (CC licence) a ikony z veřejných zdrojů bez klíče.
+  - Překrývá se s impeccable, ui-ux-pro-max a design-md-library (všechny se spouští u návrhu webu).
+  - V plugin verzi hlídá práci Stop hook `gate.mjs`. Při instalaci jen skillu neběží.
+- Instalace (pro všechny projekty). Repo má 190 MB, proto mělký sparse fetch tagu:
+
+  ```bash
+  mkdir src && cd src && git init -q && git remote add origin https://github.com/Leonxlnx/taste-skill.git
+  git sparse-checkout init --cone && git sparse-checkout set skills
+  git fetch --depth 1 --filter=blob:none origin refs/tags/v2.5.1 && git checkout --detach FETCH_HEAD
+  skillspector scan skills --no-llm
+  cp -R skills/taste-skill ~/.claude/skills/design-taste-frontend
+  ```
