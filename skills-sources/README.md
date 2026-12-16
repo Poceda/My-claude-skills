@@ -342,8 +342,9 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   poplachy (HTML komentáře v šabloně `starter.html` a README považované za skryté instrukce). Žádné `curl | sh`,
   telemetrie ani čtení přihlašovacích údajů.
 - Pozor:
-  - Skripty (`shoot`, `effects`, `icons`, `moments`) spouští lokální headless Chrome ke kontrole stránky. Bez Google Chrome
-    nastavit `CHROME_PATH` na Chromium z Playwrightu.
+  - Skripty (`shoot`, `effects`, `icons`, `moments`, `perf`) spouští lokální headless Chrome ke kontrole stránky.
+    Bez Google Chrome to řeší proměnná `CHROME_PATH` (a `CHROME`, kterou čte jen `effects.mjs`), viz sekce
+    „Chromium pro Taste Skill“ níže.
   - `photos.mjs` stahuje fotky z Wikimedia Commons (CC licence) a ikony z veřejných zdrojů bez klíče.
   - Překrývá se s impeccable, ui-ux-pro-max a design-md-library (všechny se spouští u návrhu webu).
   - V plugin verzi hlídá práci Stop hook `gate.mjs`. Při instalaci jen skillu neběží.
@@ -356,3 +357,35 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
   skillspector scan skills --no-llm
   cp -R skills/taste-skill ~/.claude/skills/design-taste-frontend
   ```
+
+#### Chromium pro Taste Skill (CHROME_PATH)
+
+Taste Skill hledá Chrome v proměnných `CHROME_PATH` a `CHROME` (jen `effects.mjs`) a pak na pevných cestách
+(`/Applications/Google Chrome.app`, `/usr/bin/google-chrome`, `/usr/bin/chromium`). Bez Google Chrome je třeba nastavit
+proměnnou na Chromium od Playwrightu.
+
+- Předpoklad: stažený Chromium (`playwright-cli install-browser chromium`, viz sekce Playwright CLI).
+- Použít se musí plný Chromium („Google Chrome for Testing“), ne `chrome-headless-shell`. Skripty spouštějí
+  `--headless=new`.
+- Cesta obsahuje číslo revize (`chromium-1259`), které se po aktualizaci Playwrightu mění. Proto se vybírá dynamicky,
+  nejnovější nainstalovaná revize. Do `~/.zshrc` se přidá:
+
+  ```zsh
+  _pw_chrome=(~/Library/Caches/ms-playwright/chromium-*/chrome-mac-arm64/"Google Chrome for Testing.app"/Contents/MacOS/"Google Chrome for Testing"(N))
+  if (( ${#_pw_chrome} )); then
+    export CHROME_PATH="${_pw_chrome[-1]}"
+    export CHROME="$CHROME_PATH"
+  fi
+  unset _pw_chrome
+  ```
+
+  Platí pro macOS na Apple Silicon (`chrome-mac-arm64`). Na Intelu je složka `chrome-mac-x64`.
+- Ověření (Chrome for Testing 160.0.8195.19, Node 26): `shoot.mjs` pořídil celostránkový screenshot (1440×7585, 9 obrazovek)
+  a `perf.mjs` proběhl, oba přes CDP bez chyby. Taste Skill chce Node 22 nebo novější (`perf.mjs`).
+
+  ```bash
+  echo "$CHROME_PATH"; "$CHROME_PATH" --version
+  node ~/.claude/skills/design-taste-frontend/scripts/shoot.mjs --url site/index.html --w 1440 --out shots/1440.png --profile /tmp/prof --no-tiles
+  ```
+
+  Chrome se spouští se samostatným profilem (`--profile`), takže nesahá na tvé prohlížeče.
