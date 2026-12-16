@@ -283,3 +283,25 @@ Přihlášení do GitHubu dělá uživatel sám: `gh auth login` (GitHub.com, HT
 
   Soubor `~/.playwright/cli.config.json` platí jako globální výchozí nastavení pro všechny projekty. Projektový
   `.playwright/cli.config.json`, proměnné prostředí a přepínače příkazové řádky ho přebíjejí.
+
+### UI/UX Pro Max (nextlevelbuilder) – návrh rozhraní, 7 skillů
+
+- Zdroj: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (složka `.claude/skills`)
+- Nainstalovaná verze: tag **v2.15.0** (commit `a38d04c`), licence MIT, 10 MB (fonty a CSV s daty)
+- Skilly: ui-ux-pro-max, ui-styling, design-system, brand, design, banner-design, slides.
+- Kontrola SkillSpectorem: 100/100 (109 nálezů, 28 HIGH), po prohlídce zdrojů verdikt **CAUTION**.
+  HIGH nálezy jsou převážně falešné poplachy (CSV s ukázkami kódu, testy, pravidla designu).
+  Žádné hooky, `curl | sh` ani telemetrie.
+- Pozor:
+  - `design` (loga, ikony, firemní identita) a `banner-design` generují obrázky přes Google Gemini a čtou
+    `GEMINI_API_KEY` z prostředí nebo z `~/.claude/skills/.env` a `~/.claude/.env`. Klíč nastavovat jen, když to chceš používat.
+  - `ui-styling/scripts/shadcn_add.py` spouští `npx shadcn add`, `design-system/scripts/fetch-background.py` stahuje fotky z Pexels.
+  - Obecné názvy `design`, `brand` a `slides` se mohou překrývat s jinými skilly (například impeccable).
+    Chceš-li menší stopu, nech jen `ui-ux-pro-max` a `ui-styling`.
+- Instalace (pro všechny projekty):
+
+  ```bash
+  git clone --depth 1 --branch v2.15.0 https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git src
+  skillspector scan src/.claude/skills --no-llm
+  cp -R src/.claude/skills/* ~/.claude/skills/
+  ```
